@@ -1,0 +1,22 @@
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg); /* Optional if you want bottom-to-top */
+}
+
+/* Alternative vertical text method for better browser support */
+@supports (writing-mode: tb-rl) {
+  .vertical-text {
+    writing-mode: tb-rl;
+    transform: rotate(180deg); /* Keep consistent orientation */
+  }
+}
+
+/* Fallback for very old browsers */
+@supports not (writing-mode: vertical-rl) {
+  .vertical-text {
+    display: inline-block;
+    transform: rotate(-90deg);
+    white-space: nowrap;
+  }
+}
